@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+:root {
+  --rx-bg: #000000;
+  --rx-surface: #000000;
+  --rx-surface-deep: #000000;
+  --rx-surface-raised: #000000;
+  --rx-footer: #000000;
+  --rx-text: #f7f3e8;
+  --rx-muted: #d6d0c2;
+  --rx-subtle: #bdb5a7;
+  --rx-faint: #8d8578;
+  --rx-border: rgb(247 243 232 / 0.1);
+  --rx-border-strong: rgb(247 243 232 / 0.2);
+  --rx-accent: #7a7669;
+  --rx-secondary: #ffffff;
+  --rx-contrast: #101820;
+  --rx-scrollbar: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--rx-bg);
+  color: var(--rx-text);
+  font-family: Aptos, "Segoe UI Variable", "Segoe UI", Candara, Calibri, ui-sans-serif, system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  text-decoration: none;
+}
+
+.rx-action {
+  position: relative;
+  overflow: hidden;
+  transform: translateY(0) scale(1);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.rx-action::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 0%, rgb(255 255 255 / 0.22) 45%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 420ms ease;
+  pointer-events: none;
+}
+
+.rx-action:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.2);
+}
+
+.rx-action:hover::after {
+  transform: translateX(120%);
+}
+
+.rx-action:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.rx-action:focus-visible {
+  outline: 2px solid var(--rx-accent);
+  outline-offset: 3px;
+}
+
+.rx-card-hover {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.rx-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rx-action,
+  .rx-card-hover,
+  .rx-action::after {
+    transition: none;
+  }
+
+  .rx-action:hover,
+  .rx-action:active,
+  .rx-card-hover:hover {
+    transform: none;
+  }
+}
+
+::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--rx-scrollbar);
+  border-radius: 999px;
+}
